@@ -1,5 +1,6 @@
 """Settings from project_build/.env, the database engine, and the per-request session."""
 import os
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -21,9 +22,10 @@ STUB_AI = os.environ.get("STUB_AI") == "1"
 SARVAM_API_KEY = os.environ.get("SARVAM_API_KEY", "")
 GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY", "")  # optional fallback
 RATE_LIMIT = os.environ.get("RATE_LIMIT", "30/minute")
-if not STUB_AI:
-    _require("SARVAM_API_KEY")
-    _require("ANTHROPIC_API_KEY")  # read by the anthropic SDK itself
+if not STUB_AI and not (SARVAM_API_KEY and os.environ.get("ANTHROPIC_API_KEY")):  # the anthropic SDK reads its key itself
+    # The app must start without keys: fall back to demo mode (type instead of talk) rather than exit.
+    print("SARVAM_API_KEY or ANTHROPIC_API_KEY not set: running in demo mode (STUB_AI=1).", file=sys.stderr)
+    STUB_AI = True
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(engine, expire_on_commit=False)

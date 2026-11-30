@@ -1,0 +1,41 @@
+# One command: docker compose up --build   then open http://localhost:3000
+# No keys are needed: without them the app runs in demo mode (type instead of talk).
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      # Local throwaway database inside Docker only; not a real secret.
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: voice_money
+      MYSQL_USER: voice
+      MYSQL_PASSWORD: voicepass
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      # TCP ping: it only succeeds once MySQL has finished its first-run setup.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uvoice", "-pvoicepass"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  app:
+    build: ./project_build
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: mysql+pymysql://voice:voicepass@db:3306/voice_money?charset=utf8mb4
+      # Optional keys, read from a .env file next to this one (see .env.example).
+      STUB_AI: ${STUB_AI:-0}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      RATE_LIMIT: ${RATE_LIMIT:-30/minute}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+
+volumes:
+  db_data:
