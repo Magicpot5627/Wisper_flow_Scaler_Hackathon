@@ -5,3 +5,4 @@ __pycache__/
 node_modules/
 dist/
 fail_*.png
+paisa_app.zip

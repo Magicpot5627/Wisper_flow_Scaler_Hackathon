@@ -1,5 +1,6 @@
 fastapi
 uvicorn[standard]
+a2wsgi
 sqlalchemy>=2.0
 pymysql
 cryptography

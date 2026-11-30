@@ -4,9 +4,12 @@ import json
 import secrets
 from datetime import date, datetime
 from decimal import Decimal
+from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -437,3 +440,19 @@ def shared(token: str, db: Session = Depends(get_db)):
             "people": people_out(questions.balances(db, owner.id)),
             "history": questions.history(db, owner.id, limit=50)}
 
+
+# The built frontend (frontend/dist), when present, is served by this same app: one address, so no CORS.
+# Locally you can still use `npm run dev`; on the server (cPanel) this is what shows the page.
+DIST = (Path(__file__).resolve().parent.parent / "frontend" / "dist").resolve()
+if (DIST / "index.html").is_file():
+    if (DIST / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def frontend(path: str):
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(404, "Not found")
+        file = (DIST / path).resolve()
+        if path and file.is_file() and file.is_relative_to(DIST):
+            return FileResponse(file)
+        return FileResponse(DIST / "index.html")  # app pages such as /shared/<token>
