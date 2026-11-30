@@ -1,5 +1,5 @@
-// Every on-screen word, in the 5 app languages. t(lang, key, {name}) fills {name}-style slots.
-export const LANGS = [['en-IN', 'English'], ['hi-IN', 'हिन्दी'], ['te-IN', 'తెలుగు'], ['ta-IN', 'தமிழ்'], ['ml-IN', 'മലയാളം']]
+// Every on-screen word, in the 6 app languages. t(lang, key, {name}) fills {name}-style slots.
+export const LANGS = [['en-IN', 'English'], ['hi-IN', 'हिन्दी'], ['te-IN', 'తెలుగు'], ['ta-IN', 'தமிழ்'], ['ml-IN', 'മലയാളം'], ['kn-IN', 'ಕನ್ನಡ']]
 
 export const STRINGS = {
   en: {
@@ -176,6 +176,41 @@ export const STRINGS = {
     family_link: 'കുടുംബ സഹായി', family_explain: 'വിശ്വസ്തനായ ഒരു കുടുംബാംഗത്തിന് ലിങ്ക് നൽകൂ. അവർക്ക് കാണാം, മാറ്റാനാവില്ല.',
     create_link: 'ലിങ്ക് ഉണ്ടാക്കൂ', copy: 'ലിങ്ക് പകർത്തൂ', copied: 'പകർത്തി', share: 'പങ്കിടൂ', turn_off: 'ലിങ്ക് ഓഫ് ചെയ്യൂ',
     family_title: 'പണക്കണക്ക് (കാണാൻ മാത്രം)', link_broken: 'ഈ ലിങ്ക് പ്രവർത്തിക്കുന്നില്ല.',
+  },
+  kn: {
+    details: 'ವಿವರಗಳು', back: 'ಹಿಂದೆ', say_name: 'ಹೆಸರು ಹೇಳಿ', name_not_heard: 'ಕ್ಷಮಿಸಿ, ಹೆಸರು ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ.', form_reason: 'ಯಾವುದಕ್ಕೆ? (ಖಾಲಿ ಬಿಡಬಹುದು)', person_empty: '{name} ಜೊತೆ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.',
+    app_name: 'ಮಾತಿನಲ್ಲೇ ಲೆಕ್ಕ', you_owe_total: 'ನೀವು ಕೊಡಬೇಕಾದದ್ದು', owed_to_you: 'ನಿಮಗೆ ಬರಬೇಕಾದದ್ದು', recent: 'ಇತ್ತೀಚಿನ ಖರ್ಚುಗಳು',
+    tab_home: 'ಹೋಮ್', tab_people: 'ಜನರು', tab_history: 'ಹಿಂದಿನ ಲೆಕ್ಕ', tab_settings: 'ಸೆಟ್ಟಿಂಗ್ಸ್',
+    tap_talk: 'ಒತ್ತಿ ಮಾತಾಡಿ', try: 'ಹೀಗೆ ಹೇಳಿ:',
+    examples: ['ಹಾಲಿಗೆ 200 ಕೊಟ್ಟೆ', 'Ravi ಜೊತೆ ದಿನಸಿಗೆ 500 ಕೊಟ್ಟೆ', 'ಈ ತಿಂಗಳು ಎಷ್ಟು ಖರ್ಚಾಯಿತು?', 'Ravi ನನಗೆ 200 ವಾಪಸ್ ಕೊಟ್ಟರು'],
+    use_buttons: 'ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ', hear_it: 'ಕೇಳಿ',
+    listening: 'ಕೇಳ್ತಾ ಇದ್ದೀನಿ…', thinking: 'ಒಂದು ನಿಮಿಷ…', yes_save: 'ಹೌದು, ಸೇವ್ ಮಾಡಿ', no_change: 'ಬೇಡ, ಬದಲಾಯಿಸಿ',
+    saved: 'ಸೇವ್ ಆಗಿದೆ.', undo: 'ವಾಪಸ್ ಪಡೆಯಿರಿ', undone: 'ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಏನೂ ಸೇವ್ ಆಗಿಲ್ಲ.', nothing_to_undo: 'ವಾಪಸ್ ಪಡೆಯಲು ಏನೂ ಇಲ್ಲ.',
+    say_again: 'ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ', close: 'ಮುಚ್ಚಿ', cancel: 'ರದ್ದು ಮಾಡಿ', try_again: 'ಇನ್ನೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ',
+    went_wrong: 'ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಇನ್ನೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.', could_not_save: 'ಸೇವ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಇನ್ನೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.',
+    could_not_load: 'ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ.', offline: 'ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಬಟನ್‌ಗಳನ್ನು ಬಳಸಬಹುದು.',
+    offline_saved: 'ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ, ಇಂಟರ್ನೆಟ್ ಬಂದಾಗ ಕಳುಹಿಸಲಾಗುವುದು.', not_heard: 'ಕ್ಷಮಿಸಿ, ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ.',
+    type_instead: 'ಹೇಳಬೇಕಾದದ್ದನ್ನು ಟೈಪ್ ಮಾಡಿ (ಟೆಸ್ಟ್)', send: 'ಕಳುಹಿಸಿ',
+    choose_language: 'ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ', mic_title: 'ಆಪ್ ಜೊತೆ ಮಾತನಾಡಿ',
+    mic_explain: 'ಆಪ್ ಜೊತೆ ಮಾತನಾಡಲು ಮೈಕ್ರೊಫೋನ್ ಬೇಕು. ಆಪ್ ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವುದಿಲ್ಲ.',
+    mic_allow: 'ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿಸಿ', mic_skip: 'ಈಗ ಬೇಡ, ಬಟನ್‌ಗಳನ್ನು ಬಳಸಿ',
+    form_amount: 'ಎಷ್ಟು ರೂಪಾಯಿ ಆಯ್ತು?', enter_amount: 'ದಯವಿಟ್ಟು ₹0 ಗಿಂತ ಹೆಚ್ಚಿನ ಮೊತ್ತ ಹಾಕಿ.', next: 'ಮುಂದೆ', change: 'ಬದಲಾಯಿಸಿ',
+    form_category: 'ಯಾವುದಕ್ಕೆ?', form_with: 'ಯಾರಾದರೂ ಜೊತೆಗಿದ್ದರಾ?', just_me: 'ನಾನು ಮಾತ್ರ',
+    new_name: 'ಹೊಸಬರು: ಹೆಸರು ಬರೆಯಿರಿ', form_who_paid: 'ಯಾರು ಹಣ ಕೊಟ್ಟಿದ್ದು?', me: 'ನಾನು ಕೊಟ್ಟೆ', they_did: '{name} ಕೊಟ್ಟರು',
+    form_split: 'ಹೇಗೆ ಹಂಚಿಕೊಳ್ಳಬೇಕು?', split_equal: 'ಅರ್ಧ ಅರ್ಧ', split_full_they: 'ಪೂರ್ತಿ {name} ಕೊಡಬೇಕು', split_full_me: 'ಪೂರ್ತಿ ನಾನು ಕೊಡಬೇಕು',
+    check_title: 'ಇದು ಸರಿಯಾಗಿದೆಯಾ?', big_check: 'ಇದು {amount}. ಸರಿಯಾಗಿದೆಯಾ?', yes: 'ಹೌದು', no: 'ಇಲ್ಲ', save: 'ಸೇವ್ ಮಾಡಿ',
+    summary_amount: 'ಮೊತ್ತ', summary_for: 'ಯಾವುದಕ್ಕೆ', summary_with: 'ಯಾರ ಜೊತೆ', summary_paid_by: 'ಯಾರು ಕೊಟ್ಟಿದ್ದು', summary_split: 'ಹಂಚಿಕೆ',
+    cat_food: 'ಆಹಾರ', cat_travel: 'ಪ್ರಯಾಣ', cat_bills: 'ಬಿಲ್‌ಗಳು', cat_health: 'ಆರೋಗ್ಯ', cat_shopping: 'ಶಾಪಿಂಗ್', cat_other: 'ಇತರ',
+    with_name: '{name} ಜೊತೆ', paid_by_name: '{name} ಕೊಟ್ಟರು', paid_you_back: '{name} ನಿಮಗೆ ವಾಪಸ್ ಕೊಟ್ಟರು', you_paid_back: 'ನೀವು {name} ಅವರಿಗೆ ವಾಪಸ್ ಕೊಟ್ಟಿರಿ',
+    owes_you: 'ನಿಮಗೆ {amount} ಕೊಡಬೇಕು', you_owe: 'ನೀವು {amount} ಕೊಡಬೇಕು', settled: 'ಲೆಕ್ಕ ಚುಕ್ತಾ ಆಗಿದೆ', paid_back: 'ಹಣ ವಾಪಸ್',
+    they_paid_me: '{name} ನನಗೆ ಕೊಟ್ಟರು', i_paid_them: 'ನಾನು {name} ಅವರಿಗೆ ಕೊಟ್ಟೆ',
+    add_person: 'ವ್ಯಕ್ತಿಯನ್ನು ಸೇರಿಸಿ', add: 'ಸೇರಿಸಿ', no_people: 'ಇನ್ನೂ ಯಾರೂ ಇಲ್ಲ. ನೀವು ಹಣ ಹಂಚಿಕೊಳ್ಳುವವರನ್ನು ಸೇರಿಸಿ.',
+    history_empty: 'ಇನ್ನೂ ಏನೂ ಸೇವ್ ಆಗಿಲ್ಲ.', delete: 'ತೆಗೆದುಹಾಕಿ', delete_confirm: 'ಇದನ್ನು ತೆಗೆದುಹಾಕಬೇಕೇ?', yes_delete: 'ಹೌದು, ತೆಗೆದುಹಾಕಿ', keep_it: 'ಬೇಡ, ಇರಲಿ',
+    language: 'ಭಾಷೆ', speech_speed: 'ಮಾತಿನ ವೇಗ', slower: 'ನಿಧಾನ', normal: 'ಸಾಧಾರಣ', faster: 'ವೇಗ',
+    text_size: 'ಅಕ್ಷರದ ಗಾತ್ರ', large: 'ದೊಡ್ಡದು', 'extra-large': 'ತುಂಬಾ ದೊಡ್ಡದು', reminder: 'ತಿಂಗಳ ನೆನಪಿಸುವಿಕೆ', reminder_day: 'ತಿಂಗಳ ದಿನಾಂಕ', off: 'ಆಫ್',
+    family_link: 'ಕುಟುಂಬದ ಸಹಾಯಕ', family_explain: 'ನಿಮ್ಮ ಲೆಕ್ಕ ನೋಡಲು ಕುಟುಂಬದ ಒಬ್ಬ ನಂಬಿಕಸ್ಥ ವ್ಯಕ್ತಿಗೆ ಲಿಂಕ್ ಕೊಡಿ. ಅವರು ನೋಡಬಹುದು, ಏನನ್ನೂ ಬದಲಾಯಿಸಲು ಆಗುವುದಿಲ್ಲ.',
+    create_link: 'ಲಿಂಕ್ ರಚಿಸಿ', copy: 'ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ', copied: 'ಕಾಪಿ ಮಾಡಲಾಗಿದೆ', share: 'ಶೇರ್ ಮಾಡಿ', turn_off: 'ಲಿಂಕ್ ಆಫ್ ಮಾಡಿ',
+    family_title: 'ಹಣದ ಲೆಕ್ಕ (ನೋಡಲು ಮಾತ್ರ)', link_broken: 'ಈ ಲಿಂಕ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ.',
   },
 }
 

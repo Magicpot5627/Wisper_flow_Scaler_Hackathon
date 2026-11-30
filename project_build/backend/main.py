@@ -34,7 +34,7 @@ limiter = Limiter(key_func=get_remote_address)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
-Lang = Literal["en-IN", "hi-IN", "te-IN", "ta-IN", "ml-IN"]
+Lang = Literal["en-IN", "hi-IN", "te-IN", "ta-IN", "ml-IN", "kn-IN"]
 Category = Literal["food", "travel", "bills", "health", "shopping", "other"]
 Amount = Annotated[Decimal, Field(gt=0, le=Decimal("100000000"), decimal_places=2)]
 Text60 = Annotated[str | None, Field(default=None, max_length=60)]

@@ -390,6 +390,28 @@ def people_double_tap_paid_back_still_asks(run):
     assert run.count("POST", r"/api/settlements$") == 0, run.reqs
 
 
+@scenario
+def settle_reason_shows_on_person_details(run):
+    p = run.start()
+    p.get_by_role("button", name="Tap and talk").click()
+    run.say("Ravi paid me back 300 for dinner")
+    expect(p.locator(".reply")).to_contain_text("for dinner", timeout=8000)
+    p.get_by_role("button", name="YES, SAVE").click()
+    expect(p.locator(".reply")).to_have_text("Saved.")
+    p.get_by_role("button", name="Close").click()
+    p.get_by_role("button", name="People").click()
+    p.get_by_role("button", name="Details").click()
+    expect(p.get_by_text("“dinner”")).to_be_visible()
+    p.get_by_role("button", name="⬅️ Back", exact=True).click()
+    p.get_by_role("button", name="Paid back").click()
+    p.get_by_label("What was it for?").fill("movie tickets")
+    p.get_by_label("How much").fill("100")
+    p.get_by_role("button", name="Save").click()
+    p.get_by_role("button", name="Details").click()
+    expect(p.get_by_text("“movie tickets”")).to_be_visible()
+    assert run.count("GET", r"/api/history\?person_id=") >= 2, run.reqs
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome", slow_mo=450)
     only = sys.argv[1:]

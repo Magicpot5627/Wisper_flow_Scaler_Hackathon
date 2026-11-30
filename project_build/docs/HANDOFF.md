@@ -51,7 +51,19 @@ All paths above are relative to `C:\Users\GaMeZ\Testing_Grounds\wispr_hackathon\
 - New `text.js` keys in all 5 languages: `app_name`, `you_owe_total`, `owed_to_you`, `recent`. The Indic strings still need a native speaker's check.
 - `e2e.py` reads its base URL from the `E2E_BASE` variable (default `:5173`).
 
-**Task 13 (phone tunnel): in progress.** `vite.config.js` now has `allowedHosts: ['.trycloudflare.com']`. `npx --yes cloudflared tunnel --url http://localhost:5173` works, and the URL serves both the page and `/api`. The URL changes on every run. Next: the user tests on a phone (voice and the family link).
+**After Task 13 (2026-11-30): user-requested features. Done and committed.**
+- **A reason on settle-ups.** `settlements.item` stores the reason ("Ravi gave me 300 for dinner"). It is added on startup by an `ALTER` in `main.py` when missing. It is read back with `settle_they_for` / `settle_you_for`, shown in lists as “dinner”, and the touch settle form has an optional "What was it for?" box.
+- **Person Details page** (like SplitSync). It uses `GET /api/history?person_id=` and shows each entry's reason and what it did to the balance.
+- **Voice add-person.** `POST /api/transcribe` returns `{text}`. People has a 🎤 "Say the name" button: the name fills the box and the user taps Add. It is hidden in stub mode.
+- **Responsive layout.**
+  - 720px and wider: two-up lists, a 3-column choice grid, and dialogs as centred pop-ups.
+  - 1024px and wider: a sidebar nav, the summary card and talk button side by side, and Settings in a grid.
+  - The `.shell` class marks the main app.
+- **Kannada (`kn-IN`) as the 6th language.** Gemini wrote the first draft, which Claude reviewed. The backend strings sit at the end of `templates.py` (`KN_T`, `KN_CATEGORY_WORDS`) and a test guards them. Kannada yes/no words are in `dialog.py`. It needs a native speaker's check.
+- **Checks.** Backend: 90 passed. E2E: 25/25, including a new scenario for the settle reason and the Details page.
+- **Restart needed.** The :8000 backend must be restarted to serve the new routes. Claude was not allowed to stop a server it did not start.
+
+**Task 13 (phone tunnel): done.** The user tested it on a phone and it works. `vite.config.js` now has `allowedHosts: ['.trycloudflare.com']`. `npx --yes cloudflared tunnel --url http://localhost:5173` works, and the URL serves both the page and `/api`. The URL changes on every run. Next: the user tests on a phone (voice and the family link).
 
 
 

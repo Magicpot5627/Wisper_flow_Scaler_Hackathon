@@ -204,3 +204,42 @@ def reminder(today: date, owed: list[dict], lang: str) -> str:
     top = sorted(owed, key=lambda b: b["balance"])[:3]  # biggest debt first
     return join_sentences([t("reminder_intro", lang, day=day)] +
                           [t("you_owe", lang, person=b["name"], amount=rupees(-b["balance"], lang)) for b in top], lang)
+
+
+# Kannada: first draft by Gemini, reviewed by Claude; still needs a native speaker's check.
+KN_T = {
+    "rupees": "ರೂಪಾಯಿ",
+    "you_paid": "ನೀವು {shop_part}{what} ಖರ್ಚಿಗೆ {amount} ಕೊಟ್ಟಿರಿ",
+    "they_paid": "{person} {shop_part}{what} ಖರ್ಚಿಗೆ {amount} ಕೊಟ್ಟರು",
+    "shop_part": "{shop} ನಲ್ಲಿ ",
+    "they_owe": "{person} ನಿಮಗೆ {amount} ಕೊಡಬೇಕು",
+    "you_owe": "ನೀವು {person} ಅವರಿಗೆ {amount} ಕೊಡಬೇಕು",
+    "shall_save": "ಇದನ್ನು ಸೇವ್ ಮಾಡಲಾ?",
+    "settle_they": "{person} ನಿಮಗೆ {amount} ವಾಪಸ್ ಕೊಟ್ಟರು",
+    "settle_you": "ನೀವು {person} ಅವರಿಗೆ {amount} ವಾಪಸ್ ಕೊಟ್ಟಿರಿ",
+    "settle_they_for": "{person} ನಿಮಗೆ {what} ಖರ್ಚಿಗೆ {amount} ವಾಪಸ್ ಕೊಟ್ಟರು",
+    "settle_you_for": "ನೀವು {person} ಅವರಿಗೆ {what} ಖರ್ಚಿಗೆ {amount} ವಾಪಸ್ ಕೊಟ್ಟಿರಿ",
+    "ask_amount": "ಎಷ್ಟು ರೂಪಾಯಿ ಆಯ್ತು?",
+    "ask_person": "ಯಾರ ಜೊತೆ?",
+    "ask_direction": "ಯಾರು ಕೊಟ್ಟಿದ್ದು? 'ಅವರು ನನಗೆ ಕೊಟ್ಟರು' ಅಥವಾ 'ನಾನು ಅವರಿಗೆ ಕೊಟ್ಟೆ' ಎಂದು ಹೇಳಿ.",
+    "big_check": "ಇದು {amount}. ಸರಿಯಾಗಿದೆಯಾ?",
+    "not_heard": "ಕ್ಷಮಿಸಿ, ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ.",
+    "not_understood": "ಕ್ಷಮಿಸಿ, ಅರ್ಥವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ.",
+    "which_person": "ನೀವು ಹೇಳಿದ್ದು {a} ಅವರಾ ಅಥವಾ {b} ಅವರಾ?",
+    "month_spent": "ಈ ತಿಂಗಳು ನೀವು {amount} ಖರ್ಚು ಮಾಡಿದ್ದೀರಿ.",
+    "month_nothing": "ಈ ತಿಂಗಳು ಯಾವುದೇ ಖರ್ಚು ಆಗಿಲ್ಲ.",
+    "reminder_intro": "ಇಂದು {day} ನೇ ತಾರೀಕು.",
+    "help": "ನೀವು ಹೀಗೆ ಹೇಳಬಹುದು: ಹಾಲಿಗೆ 200 ಕೊಟ್ಟೆ. ಅಥವಾ ಹೀಗೆ ಕೇಳಬಹುದು: ಈ ತಿಂಗಳು ಎಷ್ಟು ಖರ್ಚಾಯಿತು?"
+}
+KN_CATEGORY_WORDS = {
+    "food": "ಆಹಾರ",
+    "travel": "ಪ್ರಯಾಣ",
+    "bills": "ಬಿಲ್‌ಗಳು",
+    "health": "ಆರೋಗ್ಯ",
+    "shopping": "ಶಾಪಿಂಗ್",
+    "other": "ಇತರವು"
+}
+for _key, _text in KN_T.items():
+    T[_key]["kn-IN"] = _text
+for _key, _text in KN_CATEGORY_WORDS.items():
+    CATEGORY_WORDS[_key]["kn-IN"] = _text

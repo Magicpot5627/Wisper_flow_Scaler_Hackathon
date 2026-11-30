@@ -171,3 +171,12 @@ def test_confirm_settlement_reads_back_the_reason():
     d = {"kind": "settlement", "amount": "300.00", "person": "Ravi", "direction": "they_paid_me", "item": "dinner"}
     assert templates.confirm_text(d, "en-IN") == "Ravi paid you back 300 rupees for dinner. Shall I save it?"
     assert "dinner" in templates.confirm_text({**d, "direction": "i_paid_them"}, "ml-IN")
+
+
+def test_every_template_has_kannada_in_kannada_script():
+    import re
+    for key, by_lang in {**templates.T, **templates.CATEGORY_WORDS}.items():
+        kn = by_lang.get("kn-IN")
+        assert kn is not None, key
+        assert not re.search(r"[஀-௿ఀ-౿ഀ-ൿ]", kn), key  # no Tamil, Telugu or Malayalam letters
+        assert set(re.findall(r"\{\w+\}", kn)) == set(re.findall(r"\{\w+\}", by_lang["en-IN"])), key

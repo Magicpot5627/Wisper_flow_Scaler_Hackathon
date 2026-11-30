@@ -7,9 +7,11 @@ from understand import CATEGORIES
 
 YES = {"yes", "yeah", "yep", "ok", "okay", "sure", "correct", "right", "save", "haan", "han", "haa", "ha", "ji",
        "theek", "sahi", "हाँ", "हां", "जी", "ठीक", "सही", "avunu", "sare", "అవును", "సరే", "aamaa", "aama", "sari",
-       "ஆமா", "ஆமாம்", "சரி", "athe", "shari", "sheri", "അതെ", "ശരി", "ഉവ്വ്"}
+       "ஆமா", "ஆமாம்", "சரி", "athe", "shari", "sheri", "അതെ", "ശരി", "ഉവ്വ്",
+       "haudu", "howdu", "aaytu", "ಹೌದು", "ಸರಿ", "ಆಯ್ತು"}
 NO = {"no", "nope", "not", "wrong", "nahi", "nahin", "na", "galat", "नहीं", "ना", "गलत", "vaddu", "kaadu", "ledu",
-      "వద్దు", "కాదు", "లేదు", "illa", "illai", "venda", "இல்லை", "வேண்டாம்", "alla", "വേണ്ട", "ഇല്ല", "അല്ല"}
+      "వద్దు", "కాదు", "లేదు", "illa", "illai", "venda", "இல்லை", "வேண்டாம்", "alla", "വേണ്ട", "ഇല്ല", "അല്ല",
+      "beda", "ಬೇಡ", "ಇಲ್ಲ", "ಅಲ್ಲ"}
 YES_PHRASES = ("no problem", "no issue", "no worries")  # Indian English: these mean yes
 FIELDS = ("amount", "item", "category", "shop", "person", "paid_by", "split", "direction")
 TEXT_LIMITS = {"item": 60, "shop": 60, "person": 50}  # the save endpoints' max lengths, so a confirmed draft can always save

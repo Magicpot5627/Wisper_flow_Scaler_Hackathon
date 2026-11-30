@@ -138,6 +138,7 @@ section { display: flex; flex-direction: column; gap: 10px; }
 
 /* Person page and two-button rows */
 .row2 { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.row2 > button { grid-column: auto; padding: 8px; }
 .person-head { display: flex; align-items: center; gap: 16px; }
 .person-head .avatar { width: 72px; height: 72px; font-size: 1.6em; }
 .effect { grid-column: 1 / -1; }
@@ -169,8 +170,7 @@ section { display: flex; flex-direction: column; gap: 10px; }
   .shell > .tabs button { flex-direction: row; justify-content: flex-start; gap: 14px; min-height: 60px; font-size: 1em; padding: 8px 16px; border-radius: 14px; }
   .shell > .tabs button.on { background: var(--accent-soft); }
   .shell > .tabs button.on::before { top: 14px; bottom: 14px; left: 0; right: auto; width: 4px; height: auto; border-radius: 0 4px 4px 0; }
-  .entries, .people { grid-template-columns: repeat(3, 1fr); }
-  .home .entries { grid-template-columns: repeat(3, 1fr); }
+  .people { grid-template-columns: repeat(3, 1fr); }
   .settings { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
   .settings > h1 { grid-column: 1 / -1; }
   .talk { width: 200px; height: 200px; }

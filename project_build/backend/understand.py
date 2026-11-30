@@ -89,9 +89,9 @@ def stub_parse(text: str, people: list[str], today: date) -> Parsed:
 log = logging.getLogger("understand")
 MODEL = "claude-opus-5-5"
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
-LANG_NAMES = {"en-IN": "English", "hi-IN": "Hindi", "te-IN": "Telugu", "ta-IN": "Tamil", "ml-IN": "Malayalam"}
+LANG_NAMES = {"en-IN": "English", "hi-IN": "Hindi", "te-IN": "Telugu", "ta-IN": "Tamil", "ml-IN": "Malayalam", "kn-IN": "Kannada"}
 
-PARSE_SYSTEM = """You turn one spoken sentence from a money-tracking app into JSON. Users are in India and speak English, Hindi, Telugu, Tamil or Malayalam, often mixed (for example "Ravi ne 500 diye for sabzi"), sometimes with regional dialect.
+PARSE_SYSTEM = """You turn one spoken sentence from a money-tracking app into JSON. Users are in India and speak English, Hindi, Telugu, Tamil, Malayalam or Kannada, often mixed (for example "Ravi ne 500 diye for sabzi"), sometimes with regional dialect.
 
 Intents:
 - add_expense: the user spent money ("I paid 1200 for groceries at City Mart").
